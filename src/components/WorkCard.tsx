@@ -8,6 +8,7 @@ interface Props {
     end: number;
     role: string;
     company: string;
+    companySubtitle?: string;
     description: string[];
     skills: {
       [key: string]: string[];
@@ -25,9 +26,14 @@ const WorkCard = ({ data }: Props) => {
   return (
     <div className="WorkCard card">
       <p className="dateDisplay">{dateDisplay}</p>
-      <h2>
-        {data.role} <span className="companyName">@&nbsp;{data.company}</span>
-      </h2>
+      <span className="work-card-title">
+        <h2>{data.role}</h2>
+        <span className="companyName">
+          {" "}
+          @&nbsp;{data.company}{" "}
+          {data.companySubtitle && <small>{data.companySubtitle}</small>}
+        </span>
+      </span>
       <ul>
         {data.description.map((item) => (
           <li>{item}</li>
